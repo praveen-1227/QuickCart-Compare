@@ -1,13 +1,18 @@
-const STORES = [
-  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', host: 'blinkit.com', path: 's/', param: 'q' },
-  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', host: 'zepto.com', path: 'search', param: 'query' },
-  { id: 'bb', name: 'BigBasket', cls: 'st-bb', host: 'bigbasket.com', path: 'ps/', param: 'q' },
-  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', host: 'swiggy.com', path: 'instamart/search', param: 'query' },
-  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', host: 'www.amazon.in', path: 's', param: 'k', extra: '&i=nowstore' }
+const Q_MARK = String.fromCharCode(63);
+const AMP = String.fromCharCode(38);
+
+const DEFAULT_STORES = [
+  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', template: 'blinkit.com' + Q_MARK + 'q={q}' },
+  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', template: 'zeptonow.com' + Q_MARK + 'query={q}' },
+  { id: 'bb', name: 'BigBasket', cls: 'st-bb', template: 'bigbasket.com' + Q_MARK + 'q={q}' },
+  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', template: 'swiggy.com' + Q_MARK + 'query={q}' },
+  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', template: 'amazon.in' + Q_MARK + 'k={q}' + AMP + 'i=nowstore' }
 ];
+
 
 const DEFAULT_STAPLES = ['Amul Milk 1L', 'Brown Bread', 'Eggs 6 pcs', 'Curd 400g', 'Paneer 200g', 'Onions 1kg', 'Tomatoes 1kg', 'Coriander'];
 
+let stores = JSON.parse(localStorage.getItem('qc_stores') || 'null') || JSON.parse(JSON.stringify(DEFAULT_STORES));
 let items = JSON.parse(localStorage.getItem('qc_items') || '[]');
 let totals = JSON.parse(localStorage.getItem('qc_totals') || '{}');
 let history = JSON.parse(localStorage.getItem('qc_history') || '[]');
@@ -16,9 +21,15 @@ let longPressed = false;
 let currentWinner = null;
 
 function saveState() {
+  localStorage.setItem('qc_stores', JSON.stringify(stores));
   localStorage.setItem('qc_items', JSON.stringify(items));
   localStorage.setItem('qc_totals', JSON.stringify(totals));
   localStorage.setItem('qc_history', JSON.stringify(history));
+}
+
+function buildSearchUrl(template, itemName) {
+  const q = encodeURIComponent(itemName);
+  return template.replace(/\{q\}/gi, q);
 }
 
 function renderChips() {
@@ -112,14 +123,14 @@ function renderList() {
     list.innerHTML = '<div class="empty-msg">Your list is empty. Add items or tap a staple chip above!</div>';
     return;
   }
+  const cols = `repeat(${Math.min(stores.length, 5)}, 1fr)`;
   list.innerHTML = items.map((item, idx) => {
-    const q = encodeURIComponent(item.name);
-    const btns = STORES.map(s => {
+    const btns = stores.map(s => {
       const st = item.status[s.id];
       const cls = st === 'done' ? 'done' : (st === 'oos' ? 'oos' : '');
       const tag = st === 'done' ? '✓' : (st === 'oos' ? 'OOS' : '');
-      const searchUrl = 'https://' + s.host + '/' + s.path + '?' + s.param + '=' + q + (s.extra || '');
-      return `<a class="s-btn ${s.cls} ${cls}" href="${searchUrl}" target="_blank"
+      const url = buildSearchUrl(s.template, item.name);
+      return `<a class="s-btn ${s.cls || 'btn-dark'} ${cls}" href="${url}" target="_blank"
         onmousedown="startPress(${idx},'${s.id}')" onmouseup="cancelPress()" onmouseleave="cancelPress()"
         ontouchstart="startPress(${idx},'${s.id}')" ontouchend="cancelPress()"
         onclick="handleStoreClick(event,${idx},'${s.id}')">
@@ -128,17 +139,18 @@ function renderList() {
     }).join('');
     return `<div class="item-card">
       <div class="item-top"><span class="item-name">${item.name}</span><button class="del-btn" onclick="deleteItem(${idx})">✕</button></div>
-      <div class="store-grid">${btns}</div>
+      <div class="store-grid" style="grid-template-columns:${cols};">${btns}</div>
     </div>`;
   }).join('');
 }
 
 function renderComparator() {
   const grid = document.getElementById('compGrid');
+  grid.style.gridTemplateColumns = `repeat(${Math.min(stores.length, 5)}, 1fr)`;
   const totalItems = items.length;
   let minPrice = Infinity, maxPrice = 0, winnerStore = null, enteredCount = 0;
 
-  STORES.forEach(s => {
+  stores.forEach(s => {
     const val = totals[s.id];
     if (val && val > 0) {
       enteredCount++;
@@ -147,7 +159,7 @@ function renderComparator() {
     }
   });
 
-  grid.innerHTML = STORES.map(s => {
+  grid.innerHTML = stores.map(s => {
     const avail = items.filter(it => it.status[s.id] !== 'oos').length;
     const isWin = winnerStore && winnerStore.id === s.id && enteredCount > 0;
     return `<div class="comp-col ${isWin ? 'winner' : ''}">
@@ -169,6 +181,56 @@ function renderComparator() {
     currentWinner = null;
     wText.innerHTML = 'Enter final checkout bills above to compare';
     saveBtn.classList.add('hidden');
+  }
+}
+
+function renderAppsEditor() {
+  const container = document.getElementById('appsEditorList');
+  container.innerHTML = stores.map((s, idx) => `
+    <div class="item-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <input type="text" value="${s.name}" onchange="updateStoreField(${idx}, 'name', this.value)" style="font-weight:700; padding:6px 8px; max-width:160px;">
+        <button onclick="deleteStore(${idx})" class="clear-link">Remove</button>
+      </div>
+      <input type="text" value="${s.template}" onchange="updateStoreField(${idx}, 'template', this.value)" style="width:100%; font-size:12px; padding:8px; color:#374151;">
+    </div>
+  `).join('');
+}
+
+function updateStoreField(idx, field, val) {
+  const clean = val.trim();
+  if (!clean) return;
+  stores[idx][field] = clean;
+  saveState();
+  renderAll();
+}
+
+function addNewApp() {
+  const name = document.getElementById('newAppName').value.trim();
+  const template = document.getElementById('newAppUrl').value.trim();
+  if (!name || !template) return alert('Enter both Store Name and URL with {q}');
+  const id = name.toLowerCase().replace(/[^a-z0-9]/g, '') + Date.now();
+  stores.push({ id, name, cls: 'btn-dark', template });
+  document.getElementById('newAppName').value = '';
+  document.getElementById('newAppUrl').value = '';
+  saveState();
+  renderAll();
+}
+
+function deleteStore(idx) {
+  if (stores.length <= 1) return alert('Keep at least one store.');
+  if (confirm(`Remove ${stores[idx].name}?`)) {
+    stores.splice(idx, 1);
+    saveState();
+    renderAll();
+  }
+}
+
+function resetDefaultApps() {
+  if (confirm('Reset all store names and URLs to defaults?')) {
+    stores = JSON.parse(JSON.stringify(DEFAULT_STORES));
+    saveState();
+    renderAll();
   }
 }
 
@@ -220,20 +282,21 @@ function exportCSV() {
 }
 
 function switchTab(tab, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('view-shop').classList.toggle('hidden', tab !== 'shop');
-  document.getElementById('bottomBar').classList.toggle('hidden', tab !== 'shop');
-  document.getElementById('view-history').classList.toggle('hidden', tab === 'shop');
-  if (tab !== 'shop') renderHistory();
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('view-shop').classList.toggle('hidden', tab !== 'shop');
+document.getElementById('bottomBar').classList.toggle('hidden', tab !== 'shop');
+document.getElementById('view-history').classList.toggle('hidden', tab !== 'history');
+document.getElementById('view-apps').classList.toggle('hidden', tab !== 'apps');
+if (tab === 'history') renderHistory();
+if (tab === 'apps') renderAppsEditor();
 }
-
 function renderAll() {
-  renderList();
-  renderComparator();
-  renderHistory();
+renderList();
+renderComparator();
+renderHistory();
+renderAppsEditor();
 }
-
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 renderChips();
 renderAll();
