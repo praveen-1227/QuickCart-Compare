@@ -2,11 +2,11 @@ const Q_MARK = String.fromCharCode(63);
 const AMP = String.fromCharCode(38);
 
 const DEFAULT_STORES = [
-  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', template: 'https://blinkit.com' + Q_MARK + 'q={q}' },
-  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', template: 'https://zepto.com' + Q_MARK + 'query={q}' },
-  { id: 'bb', name: 'BigBasket', cls: 'st-bb', template: 'https://bigbasket.com' + Q_MARK + 'q={q}' },
-  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', template: 'https://swiggy.com/instamart' + Q_MARK + 'query={q}' },
-  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', template: 'https://amazon.in' + Q_MARK + 'k={q}' + AMP + 'i=nowstore' }
+  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', template: 'https://blinkit.com/s/' + Q_MARK + 'q={q}' },
+  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', template: 'https://zepto.com/s/' + Q_MARK + 'query={q}' },
+  { id: 'bb', name: 'BigBasket', cls: 'st-bb', template: 'https://bigbasket.com/s/' + Q_MARK + 'q={q}' },
+  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', template: 'https://swiggy.com/instamart/s/' + Q_MARK + 'query={q}' },
+  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', template: 'https://amazon.in/s/' + Q_MARK + 'k={q}' + AMP + 'i=nowstore' }
 ];
 
 
