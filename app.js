@@ -1,9 +1,9 @@
 const STORES = [
-  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', url: q => 'https://blinkit.com' + q },
-  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', url: q => 'https://zeptonow.com' + q },
-  { id: 'bb', name: 'BigBasket', cls: 'st-bb', url: q => 'https://bigbasket.com' + q },
-  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', url: q => 'https://swiggy.com' + q },
-  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', url: q => 'https://amazon.in' + q + '&i=nowstore' }
+  { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', host: 'blinkit.com', path: 's/', param: 'q' },
+  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', host: 'https://zepto.com', path: 'search', param: 'query' },
+  { id: 'bb', name: 'BigBasket', cls: 'st-bb', host: 'https://bigbasket.com', path: 'ps/', param: 'q' },
+  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', host: 'https://swiggy.com', path: 'instamart/search', param: 'query' },
+  { id: 'amazon', name: 'Amazon', cls: 'st-amazon', host: 'www.amazon.in', path: 's', param: 'k', extra: '&i=nowstore' }
 ];
 
 const DEFAULT_STAPLES = ['Amul Milk 1L', 'Brown Bread', 'Eggs 6 pcs', 'Curd 400g', 'Paneer 200g', 'Onions 1kg', 'Tomatoes 1kg', 'Coriander'];
@@ -118,7 +118,8 @@ function renderList() {
       const st = item.status[s.id];
       const cls = st === 'done' ? 'done' : (st === 'oos' ? 'oos' : '');
       const tag = st === 'done' ? '✓' : (st === 'oos' ? 'OOS' : '');
-      return `<a class="s-btn ${s.cls} ${cls}" href="${s.url(q)}" target="_blank"
+      const searchUrl = 'https://' + s.host + '/' + s.path + '?' + s.param + '=' + q + (s.extra || '');
+      return `<a class="s-btn ${s.cls} ${cls}" href="${searchUrl}" target="_blank"
         onmousedown="startPress(${idx},'${s.id}')" onmouseup="cancelPress()" onmouseleave="cancelPress()"
         ontouchstart="startPress(${idx},'${s.id}')" ontouchend="cancelPress()"
         onclick="handleStoreClick(event,${idx},'${s.id}')">
