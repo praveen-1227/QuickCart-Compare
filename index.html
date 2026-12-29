@@ -71,6 +71,22 @@
     </div>
   </div>
 </div>
+<div id="view-apps" class="container hidden">
+  <div class="hist-header">
+    <strong>Manage Store URLs</strong>
+    <button onclick="resetDefaultApps()" class="clear-link">Reset Defaults</button>
+  </div>
+  <p style="font-size:12px; color:var(--muted); margin-top:0;">Use <b>{q}</b> where the search word goes. Changes save automatically.</p>
+  <div id="appsEditorList"></div>
+
+  <div class="item-card" style="margin-top:14px;">
+    <strong style="font-size:13px; display:block; margin-bottom:8px;">+ Add New Store</strong>
+    <input type="text" id="newAppName" placeholder="Store Name (e.g. JioMart)" style="width:100%; margin-bottom:8px;">
+    <input type="text" id="newAppUrl" placeholder="URL with {q}" style="width:100%; margin-bottom:8px;">
+    <button class="btn btn-dark" style="width:100%;" onclick="addNewApp()">Add Store</button>
+  </div>
+</div>
+
 
 <script src="app.js"></script>
 </body>
