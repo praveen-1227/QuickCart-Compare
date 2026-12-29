@@ -20,7 +20,6 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 220px; }
     
-    /* Header & Tabs */
     header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; }
     header h1 { font-size: 18px; margin: 0; }
     .tabs { display: flex; background: #1f2937; border-radius: 8px; padding: 3px; }
@@ -30,7 +29,6 @@
     .container { padding: 12px 16px; max-width: 600px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    /* Input & Staples */
     .input-row { display: flex; gap: 8px; margin-bottom: 10px; }
     input[type="text"], textarea { flex: 1; padding: 11px 12px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
     .btn { padding: 10px 14px; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -41,14 +39,11 @@
     .chips::-webkit-scrollbar { display: none; }
     .chip { background: #e5e7eb; color: #374151; padding: 6px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; white-space: nowrap; border: none; cursor: pointer; }
 
-    /* Bulk Paste Modal */
     .paste-box { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; }
     .paste-box textarea { width: 100%; height: 90px; margin-bottom: 8px; resize: none; }
 
-    /* Helper Tip */
     .tip { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Item Cards */
     .item-card { background: var(--card); padding: 12px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .item-name { font-weight: 700; font-size: 15px; }
@@ -58,18 +53,15 @@
     .s-btn { padding: 8px 2px; border-radius: 6px; font-size: 11px; font-weight: 700; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; border: 1px solid transparent; transition: opacity 0.15s; }
     .s-btn span.tag { font-size: 9px; margin-top: 2px; font-weight: 800; }
 
-    /* Brand Colors */
     .st-blinkit { background: #f8cb46; color: #000; }
     .st-zepto { background: #3b006a; color: #fff; }
     .st-bb { background: #84c225; color: #fff; }
     .st-instamart { background: #fc8019; color: #fff; }
     .st-amazon { background: #00a8e1; color: #fff; }
 
-    /* States */
     .s-btn.done { opacity: 0.45; border-color: #16a34a; }
     .s-btn.oos { background: #fee2e2 !important; color: var(--oos) !important; border-color: var(--oos); text-decoration: line-through; }
 
-    /* Sticky Bottom Comparator */
     .comparator { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 12px; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); z-index: 30; }
     .comp-inner { max-width: 600px; margin: 0 auto; }
     .comp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
@@ -83,7 +75,6 @@
     .winner-text { font-weight: 700; color: var(--win); }
     .save-order-btn { background: var(--win); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; }
 
-    /* History Tab */
     .summary-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .stat-card { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .stat-label { font-size: 12px; color: var(--muted); }
@@ -101,7 +92,6 @@
   </div>
 </header>
 
-<!-- SHOPPING VIEW -->
 <div id="view-shop" class="container">
   <div class="input-row">
     <input type="text" id="itemInput" placeholder="Add item (e.g. Amul Milk 1L)" onkeypress="if(event.key==='Enter') addItem()">
@@ -127,7 +117,6 @@
   <div id="groceryList"></div>
 </div>
 
-<!-- EXPENSE HISTORY VIEW -->
 <div id="view-history" class="container hidden">
   <div class="summary-cards">
     <div class="stat-card">
@@ -146,12 +135,11 @@
   <div id="historyList"></div>
 </div>
 
-<!-- STICKY BOTTOM COMPARATOR -->
 <div id="bottomBar" class="comparator">
   <div class="comp-inner">
     <div class="comp-grid" id="compGrid"></div>
     <div class="winner-bar">
-      <span id="winnerText" class="winner-text">Enter final cart totals above to compare</span>
+      <span id="winnerText" class="winner-text">Enter final checkout bills above to compare</span>
       <button id="saveOrderBtn" class="save-order-btn hidden" onclick="saveWinningOrder()">Save Order</button>
     </div>
   </div>
@@ -159,11 +147,11 @@
 
 <script>
   const STORES = [
-    { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', url: q => `https://blinkit.com{q}` },
-    { id: 'zepto', name: 'Zepto', cls: 'st-zepto', url: q => `https://zeptonow.com{q}` },
-    { id: 'bb', name: 'BigBasket', cls: 'st-bb', url: q => `https://bigbasket.com{q}` },
-    { id: 'instamart', name: 'Instamart', cls: 'st-instamart', url: q => `https://swiggy.com{q}` },
-    { id: 'amazon', name: 'Amazon', cls: 'st-amazon', url: q => `https://amazon.in{q}&i=nowstore` }
+    { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', url: function(q) { return 'https://blinkit.com' + q; } },
+    { id: 'zepto', name: 'Zepto', cls: 'st-zepto', url: function(q) { return 'https://zeptonow.com' + q; } },
+    { id: 'bb', name: 'BigBasket', cls: 'st-bb', url: function(q) { return 'https://bigbasket.com' + q; } },
+    { id: 'instamart', name: 'Instamart', cls: 'st-instamart', url: function(q) { return 'https://swiggy.com' + q; } },
+    { id: 'amazon', name: 'Amazon', cls: 'st-amazon', url: function(q) { return 'https://amazon.in' + q + '&i=nowstore'; } }
   ];
 
   const DEFAULT_STAPLES = ['Amul Milk 1L', 'Brown Bread', 'Eggs 6 pcs', 'Curd 400g', 'Paneer 200g', 'Onions 1kg', 'Tomatoes 1kg', 'Coriander'];
@@ -183,16 +171,19 @@
 
   function renderChips() {
     const container = document.getElementById('stapleChips');
-    container.innerHTML = DEFAULT_STAPLES.map(s => 
-<button class="chip" onclick="quickAdd('${s}')">+ ${s}</button>
-).join('');
-}
-function quickAdd(name) {
-items.push({ name, status: {} });
-saveState();
-renderAll();
-}
-function addItem() {
+    container.innerHTML = DEFAULT_STAPLES.map(function(s) {
+      return '<button class="chip" onclick="quickAdd(\'' + s + '\')">+ ' + s + '</button>';
+    }).join('');
+  }
+
+  function quickAdd(name) {
+    items.push({ name: name, status: {} });
+    saveState();
+    renderAll();
+  }
+
+  function addItem() {
+
 const input = document.getElementById('itemInput');
 const val = input.value.trim();
 if (!val) return;
@@ -206,8 +197,12 @@ document.getElementById('pasteModal').classList.toggle('hidden');
 }
 function processPaste() {
 const raw = document.getElementById('pasteArea').value;
-const lines = raw.split(/\r?\n|,/).map(l => l.replace(/^[-•*\d.)\s]+/, '').trim()).filter(Boolean);
-lines.forEach(name => items.push({ name, status: {} }));
+const lines = raw.split(/\r?\n|,/).map(function(l) {
+return l.replace(/^[-•*\d.)\s]+/, '').trim();
+}).filter(Boolean);
+lines.forEach(function(name) {
+items.push({ name: name, status: {} });
+});
 document.getElementById('pasteArea').value = '';
 togglePaste();
 saveState();
@@ -227,10 +222,9 @@ saveState();
 renderAll();
 }
 }
-// Handle Tap vs Long-Press
 function startPress(idx, storeId) {
 longPressed = false;
-pressTimer = setTimeout(() => {
+pressTimer = setTimeout(function() {
 longPressed = true;
 const cur = items[idx].status[storeId];
 items[idx].status[storeId] = (cur === 'oos') ? null : 'oos';
@@ -241,7 +235,7 @@ renderAll();
 function cancelPress() {
 clearTimeout(pressTimer);
 }
-function handleStoreClick(e, idx, storeId, url) {
+function handleStoreClick(e, idx, storeId) {
 if (longPressed) {
 e.preventDefault();
 return;
@@ -263,29 +257,41 @@ renderComparator();
 function renderList() {
 const list = document.getElementById('groceryList');
 if (!items.length) {
-list.innerHTML = <div style="text-align:center;color:#9ca3af;padding:30px 10px;font-size:14px;">Your list is empty. Add items or tap a staple chip above!</div>;
+list.innerHTML = 'Your list is empty. Add items or tap a staple chip above!';
 return;
 }
-list.innerHTML = items.map((item, idx) => {
+list.innerHTML = items.map(function(item, idx) {
 const q = encodeURIComponent(item.name);
-const btns = STORES.map(s => {
+const btns = STORES.map(function(s) {
 const st = item.status[s.id];
 const cls = st === 'done' ? 'done' : (st === 'oos' ? 'oos' : '');
 const tag = st === 'done' ? '✓' : (st === 'oos' ? 'OOS' : '');
-return <a class="s-btn ${s.cls} ${cls}"  href="${s.url(q)}"  target="_blank" onmousedown="startPress(${idx}, '${s.id}')" onmouseup="cancelPress()" onmouseleave="cancelPress()" ontouchstart="startPress(${idx}, '${s.id}')" ontouchend="cancelPress()" onclick="handleStoreClick(event, ${idx}, '${s.id}', '${s.url(q)}')"> <span>${s.name}</span> ${tag ?${tag}: ''} </a>;
+const href = s.url(q);
+return '<a class="s-btn ' + s.cls + ' ' + cls + '" href="' + href + '" target="_blank" ' +
+'onmousedown="startPress(' + idx + ', '' + s.id + '')" onmouseup="cancelPress()" onmouseleave="cancelPress()" ' +
+'ontouchstart="startPress(' + idx + ', '' + s.id + '')" ontouchend="cancelPress()" ' +
+'onclick="handleStoreClick(event, ' + idx + ', '' + s.id + '')">' +
+'' + s.name + '' +
+(tag ? '' + tag + '' : '') +
+'';
 }).join('');
-return <div class="item-card"> <div class="item-top"> <span class="item-name">${item.name}</span> <button class="del-btn" onclick="deleteItem(${idx})">✕</button> </div> <div class="store-grid">${btns}</div> </div>;
+return '' +
+'' +
+'' + item.name + '' +
+'✕' +
+'' +
+'' + btns + '' +
+'';
 }).join('');
 }
 function renderComparator() {
 const grid = document.getElementById('compGrid');
 const totalItems = items.length;
-// Find lowest entered price
 let minPrice = Infinity;
 let maxPrice = 0;
 let winnerStore = null;
 let enteredCount = 0;
-STORES.forEach(s => {
+STORES.forEach(function(s) {
 const val = totals[s.id];
 if (val && val > 0) {
 enteredCount++;
@@ -296,23 +302,29 @@ winnerStore = s;
 if (val > maxPrice) maxPrice = val;
 }
 });
-grid.innerHTML = STORES.map(s => {
-const availableCount = items.filter(it => it.status[s.id] !== 'oos').length;
+grid.innerHTML = STORES.map(function(s) {
+const availableCount = items.filter(function(it) { return it.status[s.id] !== 'oos'; }).length;
 const isWin = winnerStore && winnerStore.id === s.id && enteredCount > 0;
-return <div class="comp-col ${isWin ? 'winner' : ''}"> <span class="comp-label">${s.name}</span> <span class="comp-count">${availableCount}/${totalItems} avail</span> <input class="comp-input" type="number" inputmode="decimal" placeholder="₹"  value="${totals[s.id] || ''}"  onchange="updateTotal('${s.id}', this.value)" onkeyup="updateTotal('${s.id}', this.value)"> </div>;
+const valStr = totals[s.id] || '';
+return '' +
+'' + s.name + '' +
+'' + availableCount + '/' + totalItems + ' avail' +
+'<input class="comp-input" type="number" inputmode="decimal" placeholder="₹" value="' + valStr + '" ' +
+'onchange="updateTotal('' + s.id + '', this.value)" onkeyup="updateTotal('' + s.id + '', this.value)">' +
+'';
 }).join('');
 const wText = document.getElementById('winnerText');
 const saveBtn = document.getElementById('saveOrderBtn');
 if (winnerStore && enteredCount >= 1) {
 const saved = enteredCount > 1 ? Math.round(maxPrice - minPrice) : 0;
-currentWinner = { store: winnerStore.name, amount: minPrice, saved, itemCount: totalItems };
+currentWinner = { store: winnerStore.name, amount: minPrice, saved: saved, itemCount: totalItems };
 wText.innerHTML = enteredCount > 1
-? 🏆 ${winnerStore.name} wins: ₹${minPrice} (Save ₹${saved})
-: Selected: ${winnerStore.name} (₹${minPrice});
+? '🏆 ' + winnerStore.name + ' wins: ₹' + minPrice + ' (Save ₹' + saved + ')'
+: 'Selected: ' + winnerStore.name + ' (₹' + minPrice + ')';
 saveBtn.classList.remove('hidden');
 } else {
 currentWinner = null;
-wText.innerHTML = Enter final checkout bills above to compare;
+wText.innerHTML = 'Enter final checkout bills above to compare';
 saveBtn.classList.add('hidden');
 }
 }
@@ -324,39 +336,53 @@ date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', y
 store: currentWinner.store,
 amount: currentWinner.amount,
 saved: currentWinner.saved,
-items: items.map(i => i.name).join(', ')
+items: items.map(function(i) { return i.name; }).join(', ')
 };
 history.unshift(entry);
 totals = {};
 saveState();
-alert(Saved ₹${entry.amount} order on ${entry.store} to Expense History!);
+alert('Saved ₹' + entry.amount + ' order on ' + entry.store + ' to Expense History!');
 renderAll();
 }
 function renderHistory() {
-const spend = history.reduce((acc, h) => acc + h.amount, 0);
-const saved = history.reduce((acc, h) => acc + h.saved, 0);
-document.getElementById('totalSpend').textContent = ₹${spend.toLocaleString('en-IN')};
-document.getElementById('totalSaved').textContent = ₹${saved.toLocaleString('en-IN')};
+const spend = history.reduce(function(acc, h) { return acc + h.amount; }, 0);
+const saved = history.reduce(function(acc, h) { return acc + h.saved; }, 0);
+document.getElementById('totalSpend').textContent = '₹' + spend.toLocaleString('en-IN');
+document.getElementById('totalSaved').textContent = '₹' + saved.toLocaleString('en-IN');
 const list = document.getElementById('historyList');
 if (!history.length) {
-list.innerHTML = <div style="text-align:center;color:#9ca3af;padding:24px;font-size:14px;">No saved grocery orders yet.</div>;
+list.innerHTML = 'No saved grocery orders yet.';
 return;
 }
-list.innerHTML = history.map(h => <div class="hist-item"> <div> <div style="font-weight:700;font-size:15px;">${h.store} <span style="font-weight:400;color:#6b7280;font-size:12px;">• ${h.date}</span></div> <div style="font-size:12px;color:#6b7280;margin-top:3px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${h.items}</div> </div> <div style="text-align:right;"> <div style="font-weight:800;font-size:16px;">₹${h.amount}</div> ${h.saved > 0 ?Saved ₹${h.saved}: ''} </div> </div>).join('');
+list.innerHTML = history.map(function(h) {
+const savedBadge = h.saved > 0 ? 'Saved ₹' + h.saved + '' : '';
+return '' +
+'' +
+'' + h.store + ' • ' + h.date + '' +
+'' + h.items + '' +
+'' +
+'' +
+'₹' + h.amount + '' +
+savedBadge +
+'' +
+'';
+}).join('');
 }
 function exportCSV() {
 if (!history.length) return alert('No orders to export.');
 const rows = [['Date', 'Store', 'Amount Paid (INR)', 'Saved (INR)', 'Items']];
-history.forEach(h => rows.push(["${h.date}", "${h.store}", h.amount, h.saved, "${h.items}"]));
-const csv = rows.map(r => r.join(',')).join('\n');
+history.forEach(function(h) {
+rows.push(['"' + h.date + '"', '"' + h.store + '"', h.amount, h.saved, '"' + h.items + '"']);
+});
+const csv = rows.map(function(r) { return r.join(','); }).join('\n');
 const blob = new Blob([csv], { type: 'text/csv' });
 const a = document.createElement('a');
 a.href = URL.createObjectURL(blob);
-a.download = grocery-expenses-${new Date().toISOString().slice(0,10)}.csv;
+a.download = 'grocery-expenses-' + new Date().toISOString().slice(0, 10) + '.csv';
 a.click();
 }
 function switchTab(tab, btn) {
-document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
 btn.classList.add('active');
 if (tab === 'shop') {
 document.getElementById('view-shop').classList.remove('hidden');
