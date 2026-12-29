@@ -1,8 +1,8 @@
 const STORES = [
   { id: 'blinkit', name: 'Blinkit', cls: 'st-blinkit', host: 'blinkit.com', path: 's/', param: 'q' },
-  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', host: 'https://zepto.com', path: 'search', param: 'query' },
-  { id: 'bb', name: 'BigBasket', cls: 'st-bb', host: 'https://bigbasket.com', path: 'ps/', param: 'q' },
-  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', host: 'https://swiggy.com', path: 'instamart/search', param: 'query' },
+  { id: 'zepto', name: 'Zepto', cls: 'st-zepto', host: 'zepto.com', path: 'search', param: 'query' },
+  { id: 'bb', name: 'BigBasket', cls: 'st-bb', host: 'bigbasket.com', path: 'ps/', param: 'q' },
+  { id: 'instamart', name: 'Instamart', cls: 'st-instamart', host: 'swiggy.com', path: 'instamart/search', param: 'query' },
   { id: 'amazon', name: 'Amazon', cls: 'st-amazon', host: 'www.amazon.in', path: 's', param: 'k', extra: '&i=nowstore' }
 ];
 
